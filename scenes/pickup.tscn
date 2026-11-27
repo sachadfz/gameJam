@@ -1,0 +1,220 @@
+[gd_scene format=3 uid="uid://bl1a47b8txuga"]
+
+[ext_resource type="Script" uid="uid://dwydy550ooupq" path="res://scripts/pickup.gd" id="1_7cqbe"]
+[ext_resource type="Texture2D" uid="uid://b61p0dvl6ccyc" path="res://assets/sprites/coin.png" id="1_pg2rt"]
+[ext_resource type="AudioStream" uid="uid://ovgspsy1vykj" path="res://assets/sounds/coin.wav" id="3_gyxxy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7cqbe"]
+atlas = ExtResource("1_pg2rt")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gyxxy"]
+atlas = ExtResource("1_pg2rt")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4m06l"]
+atlas = ExtResource("1_pg2rt")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqyie"]
+atlas = ExtResource("1_pg2rt")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t0qhb"]
+atlas = ExtResource("1_pg2rt")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mj4kx"]
+atlas = ExtResource("1_pg2rt")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ror3w"]
+atlas = ExtResource("1_pg2rt")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hlv8s"]
+atlas = ExtResource("1_pg2rt")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j61ql"]
+atlas = ExtResource("1_pg2rt")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ldxf2"]
+atlas = ExtResource("1_pg2rt")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l626g"]
+atlas = ExtResource("1_pg2rt")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y1d6s"]
+atlas = ExtResource("1_pg2rt")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pffjx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7cqbe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gyxxy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4m06l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqyie")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t0qhb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mj4kx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ror3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hlv8s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j61ql")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ldxf2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l626g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y1d6s")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nip4u"]
+radius = 5.0
+
+[sub_resource type="Animation" id="Animation_gyxxy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PickSound:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_4m06l"]
+resource_name = "pick"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PickSound:playing")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hqyie"]
+_data = {
+&"RESET": SubResource("Animation_gyxxy"),
+&"pick": SubResource("Animation_4m06l")
+}
+
+[node name="pickup" type="Area2D" unique_id=742495160]
+collision_mask = 2
+script = ExtResource("1_7cqbe")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1225156308]
+sprite_frames = SubResource("SpriteFrames_pffjx")
+autoplay = "default"
+frame = 6
+frame_progress = 0.73371756
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1778918446]
+shape = SubResource("CircleShape2D_nip4u")
+
+[node name="PickSound" type="AudioStreamPlayer2D" parent="." unique_id=1836764741]
+stream = ExtResource("3_gyxxy")
+bus = &"Sound Effects"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1271111022]
+libraries/ = SubResource("AnimationLibrary_hqyie")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
