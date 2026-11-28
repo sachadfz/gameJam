@@ -56,7 +56,6 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-
 func _on_sword_sprite_animation_finished() -> void:
 	can_slash = true
 	$Sword/SwordSprite.stop()
@@ -65,3 +64,11 @@ func _on_sword_sprite_animation_finished() -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	print("salut je suis entré en contact avec un blud")
+
+@rpc("any_peer")
+func take_damage(amount):
+	health -= amount
+
+	if health <= 0:
+		print("Angry cherry dead")
+		#queue_free()

@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://d3q4wkbhok5p1"]
 
-[ext_resource type="Script" uid="uid://b1atf0pccwigr" path="res://scenes/sad_cherry.gd" id="1_1qvnd"]
+[ext_resource type="Script" uid="uid://b1atf0pccwigr" path="res://scripts/sad_cherry.gd" id="1_1qvnd"]
 [ext_resource type="Texture2D" uid="uid://63ksthqlp02u" path="res://assets/sprites/scared_cherry.png" id="2_3lbvr"]
+[ext_resource type="Texture2D" uid="uid://b1riwpgkge4w2" path="res://assets/sprites/banana_gun.png" id="3_3lbvr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3lbvr"]
 atlas = ExtResource("2_3lbvr")
@@ -79,6 +80,110 @@ radius = 9.055386
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
+properties/1/path = NodePath("AnimatedSprite2D:animation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("AnimatedSprite2D:frame")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath("GunContainer/GunSprite:flip_v")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath("GunContainer:rotation")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wp243"]
+atlas = ExtResource("3_3lbvr")
+region = Rect2(0, 0, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1y4ab"]
+atlas = ExtResource("3_3lbvr")
+region = Rect2(33, 0, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_63hjw"]
+atlas = ExtResource("3_3lbvr")
+region = Rect2(66, 0, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m440u"]
+atlas = ExtResource("3_3lbvr")
+region = Rect2(99, 0, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chs3p"]
+atlas = ExtResource("3_3lbvr")
+region = Rect2(132, 0, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ldwxv"]
+atlas = ExtResource("3_3lbvr")
+region = Rect2(165, 0, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5j74u"]
+atlas = ExtResource("3_3lbvr")
+region = Rect2(198, 0, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_51x7n"]
+atlas = ExtResource("3_3lbvr")
+region = Rect2(231, 0, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_do1dw"]
+atlas = ExtResource("3_3lbvr")
+region = Rect2(264, 0, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxb6r"]
+atlas = ExtResource("3_3lbvr")
+region = Rect2(297, 0, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3lcwk"]
+atlas = ExtResource("3_3lbvr")
+region = Rect2(330, 0, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pc04u"]
+atlas = ExtResource("3_3lbvr")
+region = Rect2(363, 0, 33, 33)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1qvnd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wp243")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1y4ab")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_63hjw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m440u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_chs3p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ldwxv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5j74u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_51x7n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_do1dw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xxb6r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3lcwk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pc04u")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 30.0
+}]
 
 [node name="SadCherry" type="CharacterBody2D" unique_id=940223861]
 script = ExtResource("1_1qvnd")
@@ -96,3 +201,16 @@ shape = SubResource("CircleShape2D_l1dym")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1941572937]
 replication_config = SubResource("SceneReplicationConfig_wp243")
+
+[node name="GunContainer" type="Node2D" parent="." unique_id=2017467098]
+position = Vector2(0, -13)
+rotation = 0.031671137
+
+[node name="GunSprite" type="AnimatedSprite2D" parent="GunContainer" unique_id=569231087]
+position = Vector2(18, -2)
+scale = Vector2(0.6212121, 0.6212121)
+sprite_frames = SubResource("SpriteFrames_1qvnd")
+frame_progress = 0.934928
+
+[node name="Muzzel" type="Marker2D" parent="GunContainer/GunSprite" unique_id=670297994]
+position = Vector2(8.04878, 1.6097565)
