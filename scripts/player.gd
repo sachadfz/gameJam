@@ -1,4 +1,4 @@
-class_name Player
+class_name AngryCherry
 extends CharacterBody2D
 
 const SPEED = 100.0
@@ -18,9 +18,9 @@ func _physics_process(delta: float) -> void:
 
 	# Animations
 	if direction_h == 0 and direction_v == 0:
-		animated_sprite_2d.play("idle")
+		animated_sprite_2d.play("idle_angry")
 	else:
-		animated_sprite_2d.play("run")
+		animated_sprite_2d.play("run_angry")
 	
 	if direction_h > 0:
 		animated_sprite_2d.flip_h = false

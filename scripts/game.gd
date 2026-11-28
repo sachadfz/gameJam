@@ -6,11 +6,14 @@ const PORT: int = 6767
 const IP_ADRESS: String = "127.0.0.1"
 const MAX_PLAYERS: int = 2
 
-const PLAYER = preload("res://scenes/player.tscn")
+const ANGRY = preload("res://scenes/angry_cherry.tscn")
+const SAD = preload("res://scenes/sad_cherry.tscn")
 
 var peer  = ENetMultiplayerPeer.new()
 
-var players: Array[Player] = []
+var Angry: AngryCherry
+var Sad: SadCherry
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -37,14 +40,16 @@ func _on_host_pressed() -> void:
 	multiplmayer_ui.hide()
 
 # pas sur de la return value
-func _add_player(id: int) -> Player:
-	var player = PLAYER.instantiate()
-	player.name = str(id)
-	# set the player pos on the spawn point
-	player.global_position = $Map.get_child(players.size()).global_position
-	
-	players.append(player)
-	return player
+func _add_player(id: int):
+	print(id)
+	if id == 1:
+		Angry = ANGRY.instantiate()
+		Angry.name = str(id)
+		return Angry
+	else:
+		Sad = SAD.instantiate()
+		Sad.name = str(id)
+		return Sad
 
 func _on_join_pressed() -> void:
 	var error = peer.create_client(IP_ADRESS, PORT)

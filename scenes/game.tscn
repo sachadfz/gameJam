@@ -137,6 +137,14 @@ texture = ExtResource("2_yqjtg")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_lnu2h")
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_u5sy4"]
+properties/0/path = NodePath(".:points")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:default_color")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
 [node name="game" type="Node2D" unique_id=706697199]
 script = ExtResource("1_gee14")
 
@@ -188,8 +196,16 @@ theme_override_font_sizes/font_size = 8
 text = "You have X score"
 horizontal_alignment = 1
 
+[node name="Tether" type="Line2D" parent="GameManager" unique_id=861943720]
+z_index = -1
+width = 2.0
+default_color = Color(0, 1, 0, 1)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="GameManager/Tether" unique_id=1701385191]
+replication_config = SubResource("SceneReplicationConfig_u5sy4")
+
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=119683600]
-_spawnable_scenes = PackedStringArray("uid://bgxvioxf4dh5u")
+_spawnable_scenes = PackedStringArray("res://scenes/player.tscn")
 spawn_path = NodePath("..")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=5652909]

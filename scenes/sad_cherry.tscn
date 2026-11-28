@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://d3q4wkbhok5p1"]
+
+[ext_resource type="Script" uid="uid://b1atf0pccwigr" path="res://scenes/sad_cherry.gd" id="1_1qvnd"]
+[ext_resource type="Texture2D" uid="uid://63ksthqlp02u" path="res://assets/sprites/scared_cherry.png" id="2_3lbvr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3lbvr"]
+atlas = ExtResource("2_3lbvr")
+region = Rect2(0, 0, 165, 165)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_os13v"]
+atlas = ExtResource("2_3lbvr")
+region = Rect2(165, 0, 165, 165)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5oed"]
+atlas = ExtResource("2_3lbvr")
+region = Rect2(330, 0, 165, 165)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l0ycv"]
+atlas = ExtResource("2_3lbvr")
+region = Rect2(495, 0, 165, 165)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rc6mu"]
+atlas = ExtResource("2_3lbvr")
+region = Rect2(0, 165, 165, 165)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4dgu"]
+atlas = ExtResource("2_3lbvr")
+region = Rect2(330, 165, 165, 165)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvym0"]
+atlas = ExtResource("2_3lbvr")
+region = Rect2(165, 165, 165, 165)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_guan3"]
+atlas = ExtResource("2_3lbvr")
+region = Rect2(495, 165, 165, 165)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pffjx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3lbvr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_os13v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r5oed")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l0ycv")
+}],
+"loop": 1,
+"name": &"idle_scared",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rc6mu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k4dgu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvym0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_guan3")
+}],
+"loop": 1,
+"name": &"run_scared",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l1dym"]
+radius = 9.055386
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_wp243"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="SadCherry" type="CharacterBody2D" unique_id=940223861]
+script = ExtResource("1_1qvnd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=23890452]
+position = Vector2(0, -11.999999)
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_pffjx")
+animation = &"idle_scared"
+autoplay = "idle_scared"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2093929312]
+position = Vector2(0, -13)
+shape = SubResource("CircleShape2D_l1dym")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1941572937]
+replication_config = SubResource("SceneReplicationConfig_wp243")
