@@ -16,7 +16,6 @@ var IPAdress: String = "127.0.0.1"
 var Angry: AngryCherry
 var Sad: SadCherry
 
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$MultiplayerSpawner.spawn_function = _add_player

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bgxvioxf4dh5u"]
 
-[ext_resource type="Script" uid="uid://ckcxvx3l47cs8" path="res://scripts/player.gd" id="1_0wvfp"]
+[ext_resource type="Script" uid="uid://ckcxvx3l47cs8" path="res://scripts/angry_cherry.gd" id="1_0wvfp"]
 [ext_resource type="Texture2D" uid="uid://coafmjfqweoad" path="res://assets/sprites/angry_cherry.png" id="2_45awv"]
 [ext_resource type="Texture2D" uid="uid://bjenff65ikw3r" path="res://assets/sprites/banana_sword.png" id="3_45awv"]
 

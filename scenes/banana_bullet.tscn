@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://gaaow00se2p6"]
+
+[ext_resource type="Script" uid="uid://cdbx6ifr3h3q6" path="res://scripts/banana_bullet.gd" id="1_wteyy"]
+[ext_resource type="Texture2D" uid="uid://iyeoneww33t" path="res://assets/sprites/banana_bullet.png" id="1_xn0ju"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wteyy"]
+atlas = ExtResource("1_xn0ju")
+region = Rect2(0, 0, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4rnu4"]
+atlas = ExtResource("1_xn0ju")
+region = Rect2(33, 0, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o75hr"]
+atlas = ExtResource("1_xn0ju")
+region = Rect2(66, 0, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k7lg0"]
+atlas = ExtResource("1_xn0ju")
+region = Rect2(99, 0, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2jmf"]
+atlas = ExtResource("1_xn0ju")
+region = Rect2(132, 0, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4txig"]
+atlas = ExtResource("1_xn0ju")
+region = Rect2(165, 0, 33, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2f5g"]
+atlas = ExtResource("1_xn0ju")
+region = Rect2(198, 0, 33, 33)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_emv0d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wteyy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4rnu4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o75hr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k7lg0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o2jmf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4txig")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u2f5g")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 25.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_emv0d"]
+size = Vector2(19, 6)
+
+[node name="BananaBullet" type="Area2D" unique_id=172974896]
+collision_mask = 3
+script = ExtResource("1_wteyy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=350361378]
+sprite_frames = SubResource("SpriteFrames_emv0d")
+autoplay = "default"
+frame_progress = 0.07842166
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=621117536]
+position = Vector2(-1.5, -4)
+shape = SubResource("RectangleShape2D_emv0d")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
