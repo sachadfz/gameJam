@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dxtqvfk6fw8yw"]
+
+[ext_resource type="Texture2D" uid="uid://dtig16n7tlom2" path="res://assets/sprites/slime_purple.png" id="1_76ss4"]
+[ext_resource type="Script" uid="uid://dfixnscwweevb" path="res://scripts/flag.gd" id="2_flag"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_32e5v"]
+atlas = ExtResource("1_76ss4")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q38m2"]
+atlas = ExtResource("1_76ss4")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_l1dym"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_32e5v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q38m2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yqjpj"]
+radius = 5.0
+
+[node name="Area2D" type="Area2D" unique_id=734917033]
+script = ExtResource("2_flag")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1023018456]
+position = Vector2(0, -12)
+sprite_frames = SubResource("SpriteFrames_l1dym")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1162754026]
+position = Vector2(0, -4)
+shape = SubResource("CircleShape2D_yqjpj")
+
+[node name="Tether" type="Line2D" parent="."]
+z_index = 1

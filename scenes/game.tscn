@@ -5,9 +5,9 @@
 [ext_resource type="FontFile" uid="uid://bc4qb3qa16t0p" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2_gee14"]
 [ext_resource type="Texture2D" uid="uid://2tvkr2ybcru6" path="res://assets/sprites/world_tileset.png" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://bl1a47b8txuga" path="res://scenes/pickup.tscn" id="3_lnu2h"]
-[ext_resource type="PackedScene" uid="uid://do22irqlnclxs" path="res://scenes/killzone.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://hrf3u6a3ji2p" path="res://scenes/ennemy.tscn" id="5_iywne"]
 [ext_resource type="FontFile" uid="uid://d0gau8okv8pxp" path="res://assets/fonts/PixelOperator8.ttf" id="6_p57ef"]
+[ext_resource type="PackedScene" uid="uid://dxtqvfk6fw8yw" path="res://scenes/flag.tscn" id="9_0tnpc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_yqjtg")
@@ -140,21 +140,6 @@ sources/0 = SubResource("TileSetAtlasSource_lnu2h")
 
 [node name="game" type="Node2D" unique_id=706697199]
 
-[node name="GameManager" type="Node" parent="." unique_id=2081834118]
-unique_name_in_owner = true
-script = ExtResource("1_u5sy4")
-
-[node name="ScoreLabel" type="Label" parent="GameManager" unique_id=229444648]
-offset_left = -25.0
-offset_top = -45.0
-offset_right = 91.0
-offset_bottom = -27.0
-theme_override_colors/font_color = Color(0.039215688, 0.05490196, 0, 1)
-theme_override_fonts/font = ExtResource("2_gee14")
-theme_override_font_sizes/font_size = 8
-text = "You have X score"
-horizontal_alignment = 1
-
 [node name="TileMap" type="TileMap" parent="." unique_id=1178063613]
 tile_set = SubResource("TileSet_nip4u")
 format = 2
@@ -163,16 +148,13 @@ layer_1/name = "Mid"
 layer_1/tile_data = PackedInt32Array(196611, 0, 0, 196610, 0, 0, 196609, 0, 0, 196608, 0, 0, 262143, 0, 0, 262142, 0, 0, 262141, 0, 0, 196612, 0, 0, 327677, 0, 1, 393213, 0, 1, 393214, 0, 1, 393215, 0, 1, 327678, 0, 1, 327679, 0, 1, 262144, 0, 1, 327680, 0, 1, 327681, 0, 1, 327682, 0, 1, 262146, 0, 1, 262147, 0, 1, 327683, 0, 1, 262145, 0, 1, 327684, 0, 1, 262148, 0, 1, 196606, 0, 5, 131070, 0, 3, 65540, 0, 0, 196613, 0, 0, 196614, 0, 0, 131078, 0, 0, 262139, 0, 0, 262138, 0, 0, 262137, 0, 0, 262140, 0, 0, 327673, 0, 1, 393209, 0, 1, 393210, 0, 1, 393211, 0, 1, 393212, 0, 1, 327676, 0, 1, 327675, 0, 1, 327674, 0, 1, 262149, 0, 1, 262150, 0, 1, 327686, 0, 1, 327685, 0, 1, 196601, 0, 0)
 
 [node name="Player" parent="." unique_id=599501173 instance=ExtResource("1_uwrxv")]
-position = Vector2(24, 34)
+position = Vector2(18, 3)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1998593215]
 zoom = Vector2(4, 4)
 limit_bottom = 130
 limit_smoothed = true
 position_smoothing_enabled = true
-
-[node name="Killzone" parent="." unique_id=1169400809 instance=ExtResource("4_lbhrr")]
-position = Vector2(24, 34)
 
 [node name="Pickups" type="Node" parent="." unique_id=1568898019]
 
@@ -201,3 +183,21 @@ theme_override_fonts/font = ExtResource("6_p57ef")
 theme_override_font_sizes/font_size = 8
 text = "Space to jump
 Arrows or ZQSD to move"
+
+[node name="Flag" parent="." unique_id=734917033 instance=ExtResource("9_0tnpc")]
+position = Vector2(-1, 1)
+
+[node name="GameManager" type="Node" parent="." unique_id=2081834118]
+unique_name_in_owner = true
+script = ExtResource("1_u5sy4")
+
+[node name="ScoreLabel" type="Label" parent="GameManager" unique_id=229444648]
+offset_left = -25.0
+offset_top = -45.0
+offset_right = 91.0
+offset_bottom = -27.0
+theme_override_colors/font_color = Color(0.039215688, 0.05490196, 0, 1)
+theme_override_fonts/font = ExtResource("2_gee14")
+theme_override_font_sizes/font_size = 8
+text = "You have X score"
+horizontal_alignment = 1
