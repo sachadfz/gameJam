@@ -61,6 +61,5 @@ func _on_join_pressed() -> void:
 	multiplayer.multiplayer_peer = peer
 	multiplmayer_ui.hide()
 
-
-func _on_line_edit_text_submitted(new_text: String) -> void:
+func _on_ip_adress_text_changed(new_text: String) -> void:
 	IPAdress = new_text
