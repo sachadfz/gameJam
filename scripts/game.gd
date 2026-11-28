@@ -3,13 +3,14 @@ extends Node2D
 @onready var multiplmayer_ui = $UI/Multiplayer
 
 const PORT: int = 6767
-const IP_ADRESS: String = "127.0.0.1"
 const MAX_PLAYERS: int = 2
 
 const ANGRY = preload("res://scenes/angry_cherry.tscn")
 const SAD = preload("res://scenes/sad_cherry.tscn")
 
 var peer  = ENetMultiplayerPeer.new()
+
+var IPAdress: String = "127.0.0.1"
 
 var Angry: AngryCherry
 var Sad: SadCherry
@@ -52,10 +53,14 @@ func _add_player(id: int):
 		return Sad
 
 func _on_join_pressed() -> void:
-	var error = peer.create_client(IP_ADRESS, PORT)
+	var error = peer.create_client(IPAdress, PORT)
 	if error != OK:
 		print("error joining the game: " + error)
 		return
 
 	multiplayer.multiplayer_peer = peer
 	multiplmayer_ui.hide()
+
+
+func _on_line_edit_text_submitted(new_text: String) -> void:
+	IPAdress = new_text
