@@ -178,6 +178,7 @@ properties/1/replication_mode = 1
 script = ExtResource("1_gee14")
 
 [node name="Map" type="TileMap" parent="." unique_id=1178063613]
+z_index = -2
 tile_set = SubResource("TileSet_nip4u")
 rendering_quadrant_size = 33
 format = 2

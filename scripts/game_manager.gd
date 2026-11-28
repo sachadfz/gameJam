@@ -47,27 +47,27 @@ func apply_tether(p1: CharacterBody2D, p2: CharacterBody2D):
 		tether.add_point(Vector2(point1, point2))
 		tether.add_point(p2.global_position + CONST_VEC)
 	
-	if distance > TETHER_MAX_RANGE:
+	if distance > TETHER_MAX_RANGE and !tether_broken:
 		var direction = diff / distance
 		if !tether_broken:
 			p2.global_position = attach_point + direction * TETHER_MAX_RANGE - CONST_VEC
 			p1.global_position.x += direction.x * 0.5
 			p1.global_position.y += direction.y * 0.5
 		tether_health -= 1
-	else:
-		tether_health += 1
+
+	if tether_health <= 0 and !tether_broken:
+		break_tether()
 		
 func break_tether():
 	tether_broken = true
 	print("Tether broken!")
-	Engine.time_scale = 0.5
 	angry.get_node("CollisionShape2D").queue_free()
 	sad.get_node("CollisionShape2D").queue_free()
 
 func change_color():
-	if tether_health <= 200:
+	if tether_health == 200:
 		tether.default_color = Color.YELLOW
-	elif tether_health <= 100:
+	elif tether_health == 100:
 		tether.default_color = Color.ORANGE
-	elif tether_health <= 50:
+	elif tether_health == 50:
 		tether.default_color = Color.RED

@@ -35,7 +35,6 @@ func _on_host_pressed() -> void:
 		func(id: int):
 			print("Peer " + str(id) + " has joined the game")
 			$MultiplayerSpawner.spawn(id)
-			_add_player(id)
 	)
 	$MultiplayerSpawner.spawn(multiplayer.get_unique_id()) # to connect the host
 	multiplmayer_ui.hide()
