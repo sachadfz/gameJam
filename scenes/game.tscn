@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://biltea4ekajji" path="res://scripts/game.gd" id="1_gee14"]
 [ext_resource type="Script" uid="uid://udf5tq2yjm71" path="res://scripts/game_manager.gd" id="1_u5sy4"]
-[ext_resource type="PackedScene" uid="uid://bgxvioxf4dh5u" path="res://scenes/player.tscn" id="1_uwrxv"]
 [ext_resource type="FontFile" uid="uid://bc4qb3qa16t0p" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2_gee14"]
 [ext_resource type="Texture2D" uid="uid://2tvkr2ybcru6" path="res://assets/sprites/world_tileset.png" id="2_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://bl1a47b8txuga" path="res://scenes/pickup.tscn" id="3_lnu2h"]
@@ -140,14 +139,19 @@ sources/0 = SubResource("TileSetAtlasSource_lnu2h")
 
 [node name="game" type="Node2D" unique_id=706697199]
 script = ExtResource("1_gee14")
-player_scene = ExtResource("1_uwrxv")
 
-[node name="TileMap" type="TileMap" parent="." unique_id=1178063613]
+[node name="Map" type="TileMap" parent="." unique_id=1178063613]
 tile_set = SubResource("TileSet_nip4u")
 format = 2
 layer_0/name = "Background"
 layer_1/name = "Mid"
 layer_1/tile_data = PackedInt32Array(196611, 0, 0, 196610, 0, 0, 196609, 0, 0, 196608, 0, 0, 262143, 0, 0, 262142, 0, 0, 262141, 0, 0, 196612, 0, 0, 327677, 0, 1, 393213, 0, 1, 393214, 0, 1, 393215, 0, 1, 327678, 0, 1, 327679, 0, 1, 262144, 0, 1, 327680, 0, 1, 327681, 0, 1, 327682, 0, 1, 262146, 0, 1, 262147, 0, 1, 327683, 0, 1, 262145, 0, 1, 327684, 0, 1, 262148, 0, 1, 196606, 0, 5, 131070, 0, 3, 65540, 0, 0, 196613, 0, 0, 196614, 0, 0, 131078, 0, 0, 262139, 0, 0, 262138, 0, 0, 262137, 0, 0, 262140, 0, 0, 327673, 0, 1, 393209, 0, 1, 393210, 0, 1, 393211, 0, 1, 393212, 0, 1, 327676, 0, 1, 327675, 0, 1, 327674, 0, 1, 262149, 0, 1, 262150, 0, 1, 327686, 0, 1, 327685, 0, 1, 196601, 0, 0)
+
+[node name="SadSpawn" type="Marker2D" parent="Map" unique_id=1690785941]
+position = Vector2(-73, -10)
+
+[node name="AngrySpawn" type="Marker2D" parent="Map" unique_id=87459345]
+position = Vector2(57, -10)
 
 [node name="Pickups" type="Node" parent="." unique_id=1568898019]
 
@@ -184,25 +188,47 @@ theme_override_font_sizes/font_size = 8
 text = "You have X score"
 horizontal_alignment = 1
 
-[node name="Host" type="Button" parent="." unique_id=1754311957]
-offset_left = -54.0
-offset_top = -78.0
-offset_right = -3.0
-offset_bottom = -47.0
-text = "HOST"
-
-[node name="Join" type="Button" parent="." unique_id=128206113]
-offset_left = 4.0
-offset_top = -78.0
-offset_right = 47.0
-offset_bottom = -47.0
-text = "JOIN"
-
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=119683600]
 _spawnable_scenes = PackedStringArray("uid://bgxvioxf4dh5u")
 spawn_path = NodePath("..")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=5652909]
 
-[connection signal="pressed" from="Host" to="." method="_on_host_pressed"]
-[connection signal="pressed" from="Join" to="." method="_on_join_pressed"]
+[node name="UI" type="CanvasLayer" parent="." unique_id=1352340590]
+
+[node name="Multiplayer" type="Control" parent="UI" unique_id=2086807198]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/Multiplayer" unique_id=1535997287]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.5
+offset_top = -46.5
+offset_right = 44.5
+offset_bottom = 46.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Titlel" type="Label" parent="UI/Multiplayer/VBoxContainer" unique_id=1772087812]
+layout_mode = 2
+text = "Multiplayer"
+
+[node name="Host" type="Button" parent="UI/Multiplayer/VBoxContainer" unique_id=1754311957]
+layout_mode = 2
+text = "HOST"
+
+[node name="Join" type="Button" parent="UI/Multiplayer/VBoxContainer" unique_id=128206113]
+layout_mode = 2
+text = "JOIN"
+
+[connection signal="pressed" from="UI/Multiplayer/VBoxContainer/Host" to="." method="_on_host_pressed"]
+[connection signal="pressed" from="UI/Multiplayer/VBoxContainer/Join" to="." method="_on_join_pressed"]
