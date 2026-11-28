@@ -10,6 +10,7 @@ const SPEED = 35
 var direction = 1
 
 func _process(delta: float) -> void:
+	if not player: return
 	var dir = (player.global_position - global_position).normalized()
 
 	position += dir * SPEED * delta
