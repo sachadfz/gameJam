@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ckcxvx3l47cs8" path="res://scripts/player.gd" id="1_0wvfp"]
 [ext_resource type="Texture2D" uid="uid://coafmjfqweoad" path="res://assets/sprites/angry_cherry.png" id="2_45awv"]
+[ext_resource type="Texture2D" uid="uid://bjenff65ikw3r" path="res://assets/sprites/banana_sword.png" id="3_45awv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
 atlas = ExtResource("2_45awv")
@@ -79,6 +80,127 @@ radius = 9.0
 properties/0/path = NodePath(".:position")
 properties/0/spawn = true
 properties/0/replication_mode = 1
+properties/1/path = NodePath("Sword:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("AnimatedSprite2D:animation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath("AnimatedSprite2D:frame")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+properties/4/path = NodePath("Sword/SwordSprite:flip_h")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+properties/5/path = NodePath("Sword/SwordSprite:flip_v")
+properties/5/spawn = true
+properties/5/replication_mode = 1
+properties/6/path = NodePath("Sword/SwordSprite:animation")
+properties/6/spawn = true
+properties/6/replication_mode = 1
+properties/7/path = NodePath("Sword/SwordSprite:frame")
+properties/7/spawn = true
+properties/7/replication_mode = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_20ejg"]
+atlas = ExtResource("3_45awv")
+region = Rect2(0, 0, 165, 165)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14ygp"]
+atlas = ExtResource("3_45awv")
+region = Rect2(165, 0, 165, 165)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxydn"]
+atlas = ExtResource("3_45awv")
+region = Rect2(330, 0, 165, 165)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gbccu"]
+atlas = ExtResource("3_45awv")
+region = Rect2(495, 0, 165, 165)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nip4u"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_20ejg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14ygp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wxydn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gbccu")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h87of"]
+size = Vector2(95.6252, 155.0003)
+
+[sub_resource type="Animation" id="Animation_45awv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2.5, -15)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_20ejg"]
+resource_name = "hitbox"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.1, 0),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(14.999998, 10), Vector2(14.999998, 10)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_14ygp"]
+_data = {
+&"RESET": SubResource("Animation_45awv"),
+&"hitbox": SubResource("Animation_20ejg")
+}
 
 [node name="AngryCherry" type="CharacterBody2D" unique_id=599501173]
 collision_layer = 2
@@ -97,3 +219,30 @@ shape = SubResource("CircleShape2D_l1dym")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1942734968]
 replication_config = SubResource("SceneReplicationConfig_g2els")
+
+[node name="Sword" type="Node2D" parent="." unique_id=1339034682]
+position = Vector2(0, -13)
+
+[node name="SwordSprite" type="AnimatedSprite2D" parent="Sword" unique_id=1086761073]
+position = Vector2(24, -9.536743e-07)
+scale = Vector2(0.2, 0.2)
+sprite_frames = SubResource("SpriteFrames_nip4u")
+
+[node name="Muzzle" type="Marker2D" parent="Sword/SwordSprite" unique_id=1337689339]
+position = Vector2(20.000002, 0)
+rotation = 0.012808892
+
+[node name="Area2D" type="Area2D" parent="Sword/SwordSprite" unique_id=81303348]
+position = Vector2(-14.999998, -14.999994)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sword/SwordSprite/Area2D" unique_id=1895648950]
+position = Vector2(-2.5, -15)
+scale = Vector2(0.99999774, 0.99999774)
+shape = SubResource("RectangleShape2D_h87of")
+disabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sword/SwordSprite/Area2D/CollisionShape2D" unique_id=1400113917]
+libraries/ = SubResource("AnimationLibrary_14ygp")
+
+[connection signal="animation_finished" from="Sword/SwordSprite" to="." method="_on_sword_sprite_animation_finished"]
+[connection signal="body_entered" from="Sword/SwordSprite/Area2D" to="." method="_on_area_2d_body_entered"]

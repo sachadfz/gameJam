@@ -41,7 +41,6 @@ func _on_host_pressed() -> void:
 
 # pas sur de la return value
 func _add_player(id: int):
-	print(id)
 	if id == 1:
 		Angry = ANGRY.instantiate()
 		Angry.name = str(id)
