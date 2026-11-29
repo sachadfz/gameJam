@@ -216,6 +216,7 @@ _data = {
 }
 
 [node name="AngryCherry" type="CharacterBody2D" unique_id=599501173]
+collision_mask = 2
 script = ExtResource("1_0wvfp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1262566531]

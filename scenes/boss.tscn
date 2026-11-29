@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://k751q371lavy" path="res://scripts/boss.gd" id="1_neq0i"]
 [ext_resource type="Texture2D" uid="uid://b11btnujuhjxm" path="res://assets/sprites/epitech-logo.png" id="2_jncid"]
+[ext_resource type="PackedScene" uid="uid://do22irqlnclxs" path="res://scenes/killzone.tscn" id="3_jncid"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r1kcw"]
 size = Vector2(66, 62)
@@ -52,6 +53,12 @@ properties/1/replication_mode = 1
 properties/2/path = NodePath("CollisionShape2D:position")
 properties/2/spawn = true
 properties/2/replication_mode = 1
+properties/3/path = NodePath(".:position")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nip4u"]
+size = Vector2(64, 60)
 
 [node name="Boss" type="CharacterBody2D" unique_id=1746741620]
 script = ExtResource("1_neq0i")
@@ -62,6 +69,26 @@ shape = SubResource("RectangleShape2D_r1kcw")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1029065590]
 sprite_frames = SubResource("SpriteFrames_r1kcw")
+autoplay = "default"
+frame_progress = 0.39847633
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1938834883]
 replication_config = SubResource("SceneReplicationConfig_qsl3t")
+
+[node name="SadHealthBar" type="TextureProgressBar" parent="." unique_id=1042829317]
+offset_left = -36.0
+offset_top = -46.0
+offset_right = -2.0
+offset_bottom = -36.0
+
+[node name="AngryHealthBar" type="TextureProgressBar" parent="." unique_id=817471666]
+offset_left = 2.0
+offset_top = -46.0
+offset_right = 37.0
+offset_bottom = -35.0
+
+[node name="Killzone" parent="." unique_id=1169400809 instance=ExtResource("3_jncid")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1667635240]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_nip4u")

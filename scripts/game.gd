@@ -13,6 +13,7 @@ const MAX_PLAYERS: int = 2
 const ANGRY = preload("res://scenes/angry_cherry.tscn")
 const SAD = preload("res://scenes/sad_cherry.tscn")
 const ENEMY = preload("res://scenes/ennemy.tscn")
+const BOSS = preload("res://scenes/boss.tscn")
 
 var peer  = ENetMultiplayerPeer.new()
 

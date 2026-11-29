@@ -42,7 +42,8 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_rsyu2"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_neq0i"]
+size = Vector2(22, 22)
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rsyu2"]
 properties/0/path = NodePath("Killzone/CollisionShape2D:one_way_collision")
@@ -78,12 +79,15 @@ properties/9/replication_mode = 1
 properties/10/path = NodePath("CollisionShape2D:one_way_collision")
 properties/10/spawn = true
 properties/10/replication_mode = 1
-properties/11/path = NodePath("Killzone:monitoring")
+properties/11/path = NodePath("CollisionShape2D:position")
 properties/11/spawn = true
 properties/11/replication_mode = 1
-properties/12/path = NodePath("CollisionShape2D:position")
+properties/12/path = NodePath("Killzone:position")
 properties/12/spawn = true
 properties/12/replication_mode = 1
+properties/13/path = NodePath("Killzone/CollisionShape2D:position")
+properties/13/spawn = true
+properties/13/replication_mode = 1
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1s46e"]
 
@@ -99,8 +103,8 @@ autoplay = "default"
 [node name="Killzone" parent="." unique_id=1169400809 instance=ExtResource("2_rsyu2")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=592124448]
-position = Vector2(0.5, 3.5)
-shape = SubResource("CircleShape2D_rsyu2")
+position = Vector2(0, 4)
+shape = SubResource("RectangleShape2D_neq0i")
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=2143729002]
 position = Vector2(0, 5)
