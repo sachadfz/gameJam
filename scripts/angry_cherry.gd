@@ -93,7 +93,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		body.take_damage.rpc_id(body.get_multiplayer_authority(), ANGRY_DAMAGE)
 		
 	if body is Enemy:
-		body.angry_take_damage.rpc_id(body.get_multiplayer_authority(), ANGRY_DAMAGE)
+		body.angry_take_damage(ANGRY_DAMAGE)
 
 @rpc("any_peer")
 func take_damage(amount):

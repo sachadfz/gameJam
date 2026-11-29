@@ -25,12 +25,18 @@ var enemies: Array[Enemy] =[]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$MultiplayerSpawner.spawn_function = _add_player
+	$EnemySpawner.spawn_function = _add_enemy
+
+var enemy_id = 0
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
-	#for i in enemies:
-		#i._physics_process(delta)
+	if not multiplayer.get_peers().size() == 1: return
+	if not is_multiplayer_authority(): return
+	
+	if enemy_id == 0:
+		$EnemySpawner.spawn(enemy_id)
+		enemy_id += 1
 
 func _on_host_pressed() -> void:
 	var error = peer.create_server(PORT, MAX_PLAYERS - 1)
@@ -48,8 +54,6 @@ func _on_host_pressed() -> void:
 	$MultiplayerSpawner.spawn(multiplayer.get_unique_id()) # to connect the host
 	multiplayer_ui.hide()
 	waiting_join_label.show()
-	#_add_enemy()
-	#$EnemySpawner.spawn()
 
 # pas sur de la return value
 func _add_player(id: int):
@@ -73,14 +77,13 @@ func _on_join_pressed() -> void:
 	multiplayer.multiplayer_peer = peer
 	multiplayer_ui.hide()
 
-var enemy_id = 0
-func _add_enemy():
-	var enemy: Enemy = ENEMY.instantiate()
-	enemy.name = "enemy" + str(enemy_id)
+func _add_enemy(id):
+	var enemy = ENEMY.instantiate()
+	enemy.name = "enemy" + str(id)
 	enemy.global_position = get_random_enemy_spawnpoint()
 	#enemies.append(enemy)
-	add_child(enemy)
-	enemy_id += 1
+	#add_child(enemy)
+	return enemy
 
 func _on_ip_adress_text_changed(new_text: String) -> void:
 	IPAdress = new_text

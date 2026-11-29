@@ -14,7 +14,7 @@ func _on_body_entered(body: Node2D) -> void:
 		body.take_damage.rpc_id(body.get_multiplayer_authority(), BANANA_BULLET_DAMAGE)
 		
 	if body is Enemy:
-		body.sad_take_damage.rpc_id(body.get_multiplayer_authority(), BANANA_BULLET_DAMAGE)
+		body.sad_take_damage.rpc_id(1, BANANA_BULLET_DAMAGE)
 
 	remove_bullet.rpc()
 

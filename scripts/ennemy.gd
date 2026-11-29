@@ -1,5 +1,5 @@
 class_name Enemy
-extends Node2D
+extends CharacterBody2D
 
 @onready var ray_cast_left: RayCast2D = $RayCastLeft
 @onready var ray_cast_right: RayCast2D = $RayCastRight
@@ -32,7 +32,7 @@ func _ready():
 	angry_health_bar.scale = Vector2(0.1, 0.1)
 
 #@rpc("any_peer")
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not angry : return
 	var dir = (angry.global_position - global_position).normalized()
 	#var vec = Vector2(1, 1)
@@ -42,7 +42,7 @@ func _process(delta: float) -> void:
 		animated_sprite_2d.flip_h = false
 	elif dir.x < 0:
 		animated_sprite_2d.flip_h = true
-		
+
 @rpc("any_peer")
 func sad_take_damage(value):
 	health_sad -= value
@@ -52,7 +52,7 @@ func sad_take_damage(value):
 		play_sound.rpc("dying_sound_sad")
 		queue_free()
 	
-@rpc("any_peer")
+#@rpc("any_peer")
 func angry_take_damage(value):
 	health_angry -= value
 	angry_health_bar.value = health_angry
