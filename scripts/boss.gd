@@ -38,11 +38,14 @@ func sad_take_damage(value):
 	sad_health_bar.value = health_sad
 	print("Took damage from sad")
 	if health_sad <= 0 and health_angry <= 0:
+		game.die("enemy")
 		queue_free()
+
 	
 func angry_take_damage(value):
 	health_angry -= value
 	angry_health_bar.value = health_angry
 	print("Took damage from angry")
 	if health_sad <= 0 and health_angry <= 0:
+		game.die("enemy")
 		queue_free()

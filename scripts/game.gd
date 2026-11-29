@@ -21,8 +21,9 @@ var IPAdress: String = "127.0.0.1"
 
 var Angry: AngryCherry
 var Sad: SadCherry
-var enemies: Array[Enemy] =[]
-var enemies_deaths = 0
+
+var player_dead = 0
+var enemy_dead = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -42,6 +43,12 @@ func _process(delta: float) -> void:
 		timer.start()
 		has_started = true
 		handle_add_enemy()
+	
+	if player_dead == 2:
+		$UI/LOSE.show()
+	if enemy_dead == 10:
+		$UI/WIN.show()
+
 
 
 func _on_host_pressed() -> void:
@@ -83,7 +90,7 @@ func _on_join_pressed() -> void:
 	multiplayer.multiplayer_peer = peer
 	multiplayer_ui.hide()
 
-var enemy_id = 10
+var enemy_id = 0
 func handle_add_enemy():
 	if enemy_id > 10: return
 	$EnemySpawner.spawn(enemy_id)
@@ -115,6 +122,19 @@ func increment_score(value: int):
 	score += value
 	print(score)
 	score_label.text = "You have " + str(score) + " score"
+
+@rpc("any_peer")
+func die(who_died: String):
+	match who_died:
+		"sad":
+			print("playerdead")
+			player_dead += 1
+		"angry":
+			print("playerdead")
+			player_dead += 1
+		"enemy":
+			enemy_dead += 1
+
 
 ## tether handling ##
 @onready var tether: Line2D = $Tether

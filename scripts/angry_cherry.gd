@@ -99,6 +99,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 @rpc("any_peer")
 func take_damage(amount):
+	if health <= 0: return
 	health -= amount
 	texture_progress_bar.value = health
 	
@@ -106,6 +107,7 @@ func take_damage(amount):
 	game.increment_score(10)
 
 	if health <= 0:
+		game.die("angry")
 		play_sound.rpc("dying_sound")
 		print("Angry cherry dead")
 

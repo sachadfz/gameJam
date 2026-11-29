@@ -51,6 +51,7 @@ func sad_take_damage(value):
 	print("Took damage from sad")
 	if health_sad <= 0 and health_angry <= 0:
 		game.enemy_dies.rpc("sad")
+		game.die("enemy")
 		queue_free()
 	
 func angry_take_damage(value):
@@ -59,6 +60,7 @@ func angry_take_damage(value):
 	print("Took damage from angry")
 	if health_sad <= 0 and health_angry <= 0:
 		game.enemy_dies.rpc("angry")
+		game.die("enemy")
 		queue_free()
 
 var spawn_sound = 0

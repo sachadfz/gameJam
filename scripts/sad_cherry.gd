@@ -87,6 +87,7 @@ func banana_shoot(id):
 
 @rpc("any_peer")
 func take_damage(amount):
+	if health <= 0: return
 	health -= amount
 	texture_progress_bar.value = health
 
@@ -95,8 +96,8 @@ func take_damage(amount):
 
 	if health <= 0:
 		play_sound.rpc("dying_sound")
+		game.die("enemy")
 		print("Sad cherry dead")
-		#queue_free()
 
 func _on_gun_sprite_animation_finished() -> void:
 	$GunContainer/GunSprite.stop()
