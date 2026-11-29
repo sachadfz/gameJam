@@ -9,6 +9,8 @@ const JUMP_VELOCITY = -300.0
 @onready var texture_progress_bar: TextureProgressBar = $HealthBar
 var bar_red = preload("res://assets/sprites/barHorizontal_red.png")
 
+@onready var game: Game = $".."
+
 var health = 150
 
 var can_slash = true
@@ -94,6 +96,8 @@ func take_damage(amount):
 	texture_progress_bar.value = health
 	
 	print("Angry took damage")
+	game.increment_score(10)
+	
 
 	if health <= 0:
 		play_sound.rpc("dying_sound")

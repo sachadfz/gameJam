@@ -1,7 +1,6 @@
 extends Node
 
 var score = 0
-@onready var score_label: Label = $ScoreLabel
 @onready var game: Node2D = $".."
 @onready var tether: Line2D = $Tether
 
@@ -15,10 +14,7 @@ var sad: SadCherry
 func _ready() -> void:
 	process_physics_priority = -1
 
-func add_point(value: int):
-	score += value
-	score_label.text = "You have " + str(score) + " score"
-	print(score)
+
 
 func _physics_process(delta: float) -> void:
 	angry = game.Angry

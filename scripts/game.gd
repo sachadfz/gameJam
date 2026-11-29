@@ -2,6 +2,9 @@ class_name Game
 extends Node2D
 
 @onready var multiplmayer_ui = $UI/Multiplayer
+@onready var score_label: Label = $UI/Score
+
+var score = 0
 
 const PORT: int = 6767
 const MAX_PLAYERS: int = 2
@@ -66,3 +69,9 @@ func _on_ip_adress_text_changed(new_text: String) -> void:
 
 func get_random_enemy_spawnpoint():
 	return $Map/EnemySpawn.get_children().pick_random().global_position
+
+@rpc("any_peer")
+func increment_score(value: int):
+	score += value
+	print(score)
+	score_label.text = "You have " + str(score) + " score"

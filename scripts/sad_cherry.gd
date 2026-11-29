@@ -5,6 +5,7 @@ const SPEED = 100.0
 const JUMP_VELOCITY = -300.0
 const BANANA_BULLET = preload("res://scenes/banana_bullet.tscn")
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var game: Game = $".."
 
 var health = 150
 
@@ -88,6 +89,7 @@ func take_damage(amount):
 	texture_progress_bar.value = health
 
 	print("Sad took damage")
+	game.increment_score.rpc_id(1, 10)
 
 	if health <= 0:
 		play_sound.rpc("dying_sound")
