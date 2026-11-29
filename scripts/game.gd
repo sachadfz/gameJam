@@ -36,6 +36,13 @@ func _on_timer_timeout() -> void:
 var has_started: bool = false
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if player_dead == 2:
+		$UI/LOSE.show()
+		return
+	if enemy_dead == 10:
+		$UI/WIN.show()
+		return
+
 	if not multiplayer.get_peers().size() == 1: return
 	if not is_multiplayer_authority(): return
 	
@@ -43,12 +50,6 @@ func _process(delta: float) -> void:
 		timer.start()
 		has_started = true
 		handle_add_enemy()
-	
-	if player_dead == 2:
-		$UI/LOSE.show()
-	if enemy_dead == 10:
-		$UI/WIN.show()
-
 
 
 func _on_host_pressed() -> void:
@@ -127,10 +128,8 @@ func increment_score(value: int):
 func die(who_died: String):
 	match who_died:
 		"sad":
-			print("playerdead")
 			player_dead += 1
 		"angry":
-			print("playerdead")
 			player_dead += 1
 		"enemy":
 			enemy_dead += 1
@@ -185,6 +184,7 @@ func apply_tether(p1: CharacterBody2D, p2: CharacterBody2D):
 		break_tether()
 		
 func break_tether():
+	player_dead = 2
 	tether_broken = true
 	print("Tether broken!")
 	angry.health = 0

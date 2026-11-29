@@ -4,7 +4,6 @@ extends Area2D
 var can_damage = true
 
 func _on_body_entered(body: Node2D) -> void:
-	print("body entered")
 	if can_damage:
 		if body is SadCherry:
 			print("Sad took damage")

@@ -96,7 +96,7 @@ func take_damage(amount):
 
 	if health <= 0:
 		play_sound.rpc("dying_sound")
-		game.die("enemy")
+		game.die.rpc_id(1, "sad")
 		print("Sad cherry dead")
 
 func _on_gun_sprite_animation_finished() -> void:

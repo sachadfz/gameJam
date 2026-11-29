@@ -178,6 +178,22 @@ properties/0/path = NodePath(".:text")
 properties/0/spawn = true
 properties/0/replication_mode = 1
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_gee14"]
+properties/0/path = NodePath(".:text")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:visible")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_0tnpc"]
+properties/0/path = NodePath(".:text")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:visible")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
 [node name="game" type="Node2D" unique_id=706697199]
 script = ExtResource("1_gee14")
 
@@ -325,6 +341,9 @@ theme_override_font_sizes/font_size = 48
 text = "You WIN"
 horizontal_alignment = 1
 
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="UI/WIN" unique_id=1660801070]
+replication_config = SubResource("SceneReplicationConfig_gee14")
+
 [node name="LOSE" type="Label" parent="UI" unique_id=1691684345]
 visible = false
 anchors_preset = 8
@@ -341,8 +360,11 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_fonts/font = ExtResource("2_gee14")
 theme_override_font_sizes/font_size = 48
-text = "You WIN"
+text = "You LOSE"
 horizontal_alignment = 1
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="UI/LOSE" unique_id=2066770622]
+replication_config = SubResource("SceneReplicationConfig_0tnpc")
 
 [node name="Sounds" type="Node2D" parent="." unique_id=286136483]
 
