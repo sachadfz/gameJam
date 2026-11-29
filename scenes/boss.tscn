@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://bklsgjmn8mbxv"]
+
+[ext_resource type="Script" uid="uid://k751q371lavy" path="res://scripts/boss.gd" id="1_neq0i"]
+[ext_resource type="Texture2D" uid="uid://b11btnujuhjxm" path="res://assets/sprites/epitech-logo.png" id="2_jncid"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r1kcw"]
+size = Vector2(66, 62)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnbj4"]
+atlas = ExtResource("2_jncid")
+region = Rect2(0, 0, 66, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r3bxh"]
+atlas = ExtResource("2_jncid")
+region = Rect2(66, 0, 66, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wqpjq"]
+atlas = ExtResource("2_jncid")
+region = Rect2(132, 0, 66, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2cdgk"]
+atlas = ExtResource("2_jncid")
+region = Rect2(198, 0, 66, 66)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r1kcw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnbj4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r3bxh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wqpjq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2cdgk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_qsl3t"]
+properties/0/path = NodePath("AnimatedSprite2D:animation")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("AnimatedSprite2D:frame")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("CollisionShape2D:position")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
+[node name="Boss" type="CharacterBody2D" unique_id=1746741620]
+script = ExtResource("1_neq0i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1936164557]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_r1kcw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1029065590]
+sprite_frames = SubResource("SpriteFrames_r1kcw")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1938834883]
+replication_config = SubResource("SceneReplicationConfig_qsl3t")
