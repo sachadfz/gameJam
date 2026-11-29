@@ -102,6 +102,15 @@ properties/5/replication_mode = 1
 properties/6/path = NodePath("GunContainer/GunSprite:frame")
 properties/6/spawn = true
 properties/6/replication_mode = 1
+properties/7/path = NodePath("HealthBar:max_value")
+properties/7/spawn = true
+properties/7/replication_mode = 1
+properties/8/path = NodePath("HealthBar:value")
+properties/8/spawn = true
+properties/8/replication_mode = 1
+properties/9/path = NodePath("HealthBar:texture_progress_offset")
+properties/9/spawn = true
+properties/9/replication_mode = 1
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wp243"]
 atlas = ExtResource("3_3lbvr")
@@ -236,5 +245,11 @@ stream = ExtResource("6_pvym0")
 
 [node name="DyingSound" type="AudioStreamPlayer2D" parent="." unique_id=1580678829]
 stream = ExtResource("7_rc6mu")
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=703051754]
+offset_left = -20.0
+offset_top = -33.0
+offset_right = 20.0
+offset_bottom = -26.0
 
 [connection signal="animation_finished" from="GunContainer/GunSprite" to="." method="_on_gun_sprite_animation_finished"]

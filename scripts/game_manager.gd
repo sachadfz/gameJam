@@ -42,7 +42,7 @@ func apply_tether(p1: CharacterBody2D, p2: CharacterBody2D):
 	tether.clear_points()
 	if !tether_broken:
 		var point1 = (attach_point.x + player_attach_point.x) / 2
-		var point2 = ((attach_point.y + player_attach_point.y) / 2) - 10
+		var point2 = ((attach_point.y + player_attach_point.y) / 2) - 20
 		tether.add_point(p1.global_position + CONST_VEC)
 		tether.add_point(Vector2(point1, point2))
 		tether.add_point(p2.global_position + CONST_VEC)

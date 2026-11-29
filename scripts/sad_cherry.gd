@@ -11,6 +11,15 @@ var health = 150
 var which_play = 0
 var can_shoot = true
 
+@onready var texture_progress_bar: TextureProgressBar = $HealthBar
+var bar_yellow = preload("res://assets/sprites/barHorizontal_yellow.png")
+
+func _ready() -> void:
+	texture_progress_bar.max_value = health
+	texture_progress_bar.value = health
+	texture_progress_bar.scale = Vector2(0.2, 0.2)
+	texture_progress_bar.texture_progress = bar_yellow
+
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
 
@@ -76,6 +85,7 @@ func banana_shoot(id):
 @rpc("any_peer")
 func take_damage(amount):
 	health -= amount
+	texture_progress_bar.value = health
 
 	print("Sad took damage")
 

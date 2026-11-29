@@ -105,6 +105,15 @@ properties/6/replication_mode = 1
 properties/7/path = NodePath("Sword/SwordSprite:frame")
 properties/7/spawn = true
 properties/7/replication_mode = 1
+properties/8/path = NodePath("HealthBar:max_value")
+properties/8/spawn = true
+properties/8/replication_mode = 1
+properties/9/path = NodePath("HealthBar:value")
+properties/9/spawn = true
+properties/9/replication_mode = 1
+properties/10/path = NodePath("HealthBar:texture_progress_offset")
+properties/10/spawn = true
+properties/10/replication_mode = 1
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_20ejg"]
 atlas = ExtResource("3_45awv")
@@ -258,6 +267,12 @@ stream = ExtResource("6_m0lly")
 
 [node name="DyingSound" type="AudioStreamPlayer2D" parent="." unique_id=745536747]
 stream = ExtResource("7_gbccu")
+
+[node name="HealthBar" type="TextureProgressBar" parent="." unique_id=1729195720]
+offset_left = -20.0
+offset_top = -32.0
+offset_right = 20.0
+offset_bottom = -25.0
 
 [connection signal="animation_finished" from="Sword/SwordSprite" to="." method="_on_sword_sprite_animation_finished"]
 [connection signal="body_entered" from="Sword/SwordSprite/Area2D" to="." method="_on_area_2d_body_entered"]

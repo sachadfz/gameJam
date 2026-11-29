@@ -3,7 +3,11 @@ extends CharacterBody2D
 
 const SPEED = 100.0
 const JUMP_VELOCITY = -300.0
+
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+
+@onready var texture_progress_bar: TextureProgressBar = $HealthBar
+var bar_red = preload("res://assets/sprites/barHorizontal_red.png")
 
 var health = 150
 
@@ -12,6 +16,12 @@ var can_slash = true
 var which_play = 0
 
 const ANGRY_DAMAGE = 15
+
+func _ready() -> void:
+	texture_progress_bar.max_value = health
+	texture_progress_bar.value = health
+	texture_progress_bar.scale = Vector2(0.2, 0.2)
+	texture_progress_bar.texture_progress = bar_red
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
@@ -81,6 +91,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 @rpc("any_peer")
 func take_damage(amount):
 	health -= amount
+	texture_progress_bar.value = health
 	
 	print("Angry took damage")
 
