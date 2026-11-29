@@ -56,6 +56,24 @@ properties/2/replication_mode = 1
 properties/3/path = NodePath(".:position")
 properties/3/spawn = true
 properties/3/replication_mode = 1
+properties/4/path = NodePath("SadHealthBar:max_value")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+properties/5/path = NodePath("SadHealthBar:value")
+properties/5/spawn = true
+properties/5/replication_mode = 1
+properties/6/path = NodePath("SadHealthBar:texture_progress_offset")
+properties/6/spawn = true
+properties/6/replication_mode = 1
+properties/7/path = NodePath("AngryHealthBar:texture_progress_offset")
+properties/7/spawn = true
+properties/7/replication_mode = 1
+properties/8/path = NodePath("AngryHealthBar:max_value")
+properties/8/spawn = true
+properties/8/replication_mode = 1
+properties/9/path = NodePath("AngryHealthBar:value")
+properties/9/spawn = true
+properties/9/replication_mode = 1
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nip4u"]
 size = Vector2(64, 60)
