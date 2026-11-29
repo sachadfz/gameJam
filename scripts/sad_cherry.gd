@@ -23,6 +23,9 @@ func _physics_process(delta: float) -> void:
 		$GunContainer/GunSprite.flip_v = false
 	
 	if Input.is_action_just_pressed("attack"):
+		$GunContainer/GunSprite.play()
+		
+	if $GunContainer/GunSprite.frame == 5:
 		banana_shoot.rpc(multiplayer.get_unique_id())
 	
 	# if not moving, direction = 1, moving left = -1, moving right = 1
@@ -68,3 +71,6 @@ func take_damage(amount):
 	if health <= 0:
 		print("Sad cherry dead")
 		#queue_free()
+
+func _on_gun_sprite_animation_finished() -> void:
+	$GunContainer/GunSprite.stop()

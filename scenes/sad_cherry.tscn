@@ -92,6 +92,12 @@ properties/3/replication_mode = 1
 properties/4/path = NodePath("GunContainer:rotation")
 properties/4/spawn = true
 properties/4/replication_mode = 1
+properties/5/path = NodePath("GunContainer/GunSprite:animation")
+properties/5/spawn = true
+properties/5/replication_mode = 1
+properties/6/path = NodePath("GunContainer/GunSprite:frame")
+properties/6/spawn = true
+properties/6/replication_mode = 1
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wp243"]
 atlas = ExtResource("3_3lbvr")
@@ -180,7 +186,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_pc04u")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"default",
 "speed": 30.0
 }]
@@ -214,3 +220,5 @@ frame_progress = 0.934928
 
 [node name="Muzzel" type="Marker2D" parent="GunContainer/GunSprite" unique_id=670297994]
 position = Vector2(8.04878, 1.6097565)
+
+[connection signal="animation_finished" from="GunContainer/GunSprite" to="." method="_on_gun_sprite_animation_finished"]
