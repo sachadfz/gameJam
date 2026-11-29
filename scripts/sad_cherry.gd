@@ -29,11 +29,11 @@ func _physics_process(delta: float) -> void:
 		banana_shoot.rpc(multiplayer.get_unique_id())
 		$GunContainer/GunSprite.play()
 		if which_play == 0:
-			play_sound.rpc($ShootSound_one)
+			play_sound.rpc("shoot_sound_one")
 		elif which_play == 1:
-			play_sound.rpc($ShootSound_two)
+			play_sound.rpc("shoot_sound_two")
 		elif which_play == 2:
-			play_sound.rpc($ShootSound_three)
+			play_sound.rpc("shoot_sound_three")
 		which_play += 1
 		if which_play > 2:
 			which_play = 0
@@ -80,7 +80,7 @@ func take_damage(amount):
 	print("Sad took damage")
 
 	if health <= 0:
-		play_sound.rpc($DyingSound)
+		play_sound.rpc("dying_sound")
 		print("Sad cherry dead")
 		#queue_free()
 
@@ -89,5 +89,13 @@ func _on_gun_sprite_animation_finished() -> void:
 	can_shoot = true
 	
 @rpc("call_local")
-func play_sound(sound: AudioStreamPlayer2D):
-	sound.play()
+func play_sound(sound_string: String):
+	match sound_string:
+		"shoot_sound_one":
+			$ShootSound_one.play()
+		"shoot_sound_two":
+			$ShootSound_two.play()
+		"shoot_sound_three":
+			$ShootSound_three.play()
+		"dying_sound":
+			$DyingSound.play()

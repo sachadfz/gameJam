@@ -32,11 +32,11 @@ func _physics_process(delta: float) -> void:
 		$Sword/SwordSprite/Area2D/CollisionShape2D/AnimationPlayer.play("hitbox")
 		can_slash = false
 		if which_play == 0:
-			play_sound.rpc($SwordSound_one)
+			play_sound.rpc("sword_sound_one")
 		elif which_play == 1:
-			play_sound.rpc($SwordSound_two)
+			play_sound.rpc("sword_sound_two")
 		elif which_play == 2:
-			play_sound.rpc($SwordSound_three)
+			play_sound.rpc("sword_sound_three")
 		which_play += 1
 		if which_play > 2:
 			which_play = 0
@@ -85,10 +85,18 @@ func take_damage(amount):
 	print("Angry took damage")
 
 	if health <= 0:
-		play_sound.rpc($DyingSound)
+		play_sound.rpc("dying_sound")
 		print("Angry cherry dead")
 		#queue_free()
 		
 @rpc("call_local")
-func play_sound(sound: AudioStreamPlayer2D):
-	sound.play()
+func play_sound(sound_string: String):
+	match sound_string:
+		"sword_sound_one":
+			$SwordSound_one.play()
+		"sword_sound_two":
+			$SwordSound_two.play()
+		"sword_sound_three":
+			$SwordSound_three.play()
+		"dying_sound":
+			$DyingSound.play()
