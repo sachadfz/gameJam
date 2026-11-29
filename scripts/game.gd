@@ -11,6 +11,7 @@ const MAX_PLAYERS: int = 2
 
 const ANGRY = preload("res://scenes/angry_cherry.tscn")
 const SAD = preload("res://scenes/sad_cherry.tscn")
+const ENEMY = preload("res://scenes/ennemy.tscn")
 
 var peer  = ENetMultiplayerPeer.new()
 
@@ -18,6 +19,7 @@ var IPAdress: String = "127.0.0.1"
 
 var Angry: AngryCherry
 var Sad: SadCherry
+var enemies: Array[Enemy] =[]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -26,6 +28,8 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+	#for i in enemies:
+		#i._physics_process(delta)
 
 func _on_host_pressed() -> void:
 	var error = peer.create_server(PORT, MAX_PLAYERS - 1)
@@ -41,6 +45,8 @@ func _on_host_pressed() -> void:
 	)
 	$MultiplayerSpawner.spawn(multiplayer.get_unique_id()) # to connect the host
 	multiplmayer_ui.hide()
+	_add_enemy()
+	#$EnemySpawner.spawn()
 
 # pas sur de la return value
 func _add_player(id: int):
@@ -63,6 +69,16 @@ func _on_join_pressed() -> void:
 
 	multiplayer.multiplayer_peer = peer
 	multiplmayer_ui.hide()
+
+func _add_enemy():
+	var enemy: Enemy = ENEMY.instantiate()
+	enemy.id = 1
+	enemy.name = "test"
+	print("pass")
+	enemy.global_position = get_random_enemy_spawnpoint()
+	#enemies.append(enemy)
+	add_child(enemy)
+	#return enemy
 
 func _on_ip_adress_text_changed(new_text: String) -> void:
 	IPAdress = new_text

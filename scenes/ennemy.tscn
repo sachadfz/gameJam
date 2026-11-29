@@ -43,7 +43,23 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nip4u"]
 size = Vector2(21, 19)
 
-[node name="ennemy" type="Node2D" unique_id=235883667]
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rsyu2"]
+properties/0/path = NodePath("Killzone/CollisionShape2D:one_way_collision")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath("AnimatedSprite2D:animation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("AnimatedSprite2D:frame")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath("AnimatedSprite2D:position")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1s46e"]
+
+[node name="ennemy" type="CharacterBody2D" unique_id=673649480]
 script = ExtResource("1_rsyu2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1731671444]
@@ -65,3 +81,10 @@ target_position = Vector2(10, 0)
 [node name="RayCastLeft" type="RayCast2D" parent="." unique_id=1622360728]
 position = Vector2(0, 5)
 target_position = Vector2(-11, 0)
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1232980259]
+replication_config = SubResource("SceneReplicationConfig_rsyu2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1065153611]
+position = Vector2(0, 3)
+shape = SubResource("CircleShape2D_1s46e")
