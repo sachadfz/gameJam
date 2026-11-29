@@ -314,7 +314,11 @@ stream = ExtResource("6_u5sy4")
 [node name="death2" type="AudioStreamPlayer2D" parent="Sounds" unique_id=497861114]
 stream = ExtResource("7_gee14")
 
+[node name="Timer" type="Timer" parent="." unique_id=544459667]
+wait_time = 5.0
+
 [connection signal="pressed" from="UI/Multiplayer/VBoxContainer/Host" to="." method="_on_host_pressed"]
 [connection signal="text_changed" from="UI/Multiplayer/VBoxContainer/IPAdress" to="." method="_on_ip_adress_text_changed"]
 [connection signal="text_submitted" from="UI/Multiplayer/VBoxContainer/IPAdress" to="." method="_on_line_edit_text_submitted"]
 [connection signal="pressed" from="UI/Multiplayer/VBoxContainer/Join" to="." method="_on_join_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

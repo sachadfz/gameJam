@@ -4,7 +4,7 @@ extends Node2D
 @onready var multiplayer_ui = $UI/Multiplayer
 @onready var score_label: Label = $UI/Score
 @onready var waiting_join_label: Label = $UI/WaitingJoin
-
+@onready var timer: Timer = $Timer
 var score = 0
 
 const PORT: int = 6767
@@ -29,16 +29,20 @@ func _ready() -> void:
 	$MultiplayerSpawner.spawn_function = _add_player
 	$EnemySpawner.spawn_function = _add_enemy
 
-var enemy_id = 0
+func _on_timer_timeout() -> void:
+	handle_add_enemy()
 
+var has_started: bool = false
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if not multiplayer.get_peers().size() == 1: return
 	if not is_multiplayer_authority(): return
 	
-	if enemy_id == 0:
-		$EnemySpawner.spawn(enemy_id)
-		enemy_id += 1
+	if has_started == false:
+		timer.start()
+		has_started = true
+		handle_add_enemy()
+
 
 func _on_host_pressed() -> void:
 	var error = peer.create_server(PORT, MAX_PLAYERS - 1)
@@ -79,8 +83,18 @@ func _on_join_pressed() -> void:
 	multiplayer.multiplayer_peer = peer
 	multiplayer_ui.hide()
 
+var enemy_id = 10
+func handle_add_enemy():
+	if enemy_id > 10: return
+	$EnemySpawner.spawn(enemy_id)
+	enemy_id += 1
+
 func _add_enemy(id):
-	var enemy = ENEMY.instantiate()
+	var enemy
+	if id == 10:
+		enemy = BOSS.instantiate()
+	else:
+		enemy = ENEMY.instantiate()
 	enemy.name = "enemy" + str(id)
 	enemy.global_position = $Map/EnemySpawn.get_child(id % 4).global_position
 	return enemy
@@ -153,6 +167,8 @@ func apply_tether(p1: CharacterBody2D, p2: CharacterBody2D):
 func break_tether():
 	tether_broken = true
 	print("Tether broken!")
+	angry.health = 0
+	sad.health = 0
 	angry.get_node("CollisionShape2D").queue_free()
 	sad.get_node("CollisionShape2D").queue_free()
 

@@ -13,7 +13,7 @@ var bar_yellow = preload("res://assets/sprites/barHorizontal_yellow.png")
 
 var angry: AngryCherry
 
-const SPEED = 100
+const SPEED = 50
 var direction = 1
 var health_sad = 40
 var health_angry = 50
@@ -66,7 +66,7 @@ var spawn_sound = 0
 func play_sound(sound_string: String):
 	match sound_string:
 		"spawn_sound":
-			if spawn_sound % 1 == 0:
+			if spawn_sound % 2 == 0:
 				$spawn1.play()
 			else:
 				$spawn2.play()

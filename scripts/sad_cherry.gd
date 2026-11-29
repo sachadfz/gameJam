@@ -28,6 +28,8 @@ func _physics_process(delta: float) -> void:
 	# without this and the set_multiplayer_authority(name.to_int()) every user could control the player
 	if not is_multiplayer_authority(): return
 	
+	if health <= 0: return
+	
 	$GunContainer.look_at(get_global_mouse_position())
 	
 	if get_global_mouse_position().x < global_position.x:

@@ -1,7 +1,7 @@
 class_name AngryCherry
 extends CharacterBody2D
 
-const SPEED = 75.0
+const SPEED = 100.0
 const JUMP_VELOCITY = -300.0
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -33,6 +33,8 @@ func _physics_process(delta: float) -> void:
 	if not is_multiplayer_authority(): return
 
 	if not multiplayer.get_peers().size() == 1: return
+	
+	if health <= 0: return
 
 	$Sword.look_at(get_global_mouse_position())
 	if get_global_mouse_position().x < global_position.x:
@@ -102,13 +104,12 @@ func take_damage(amount):
 	
 	print("Angry took damage")
 	game.increment_score(10)
-	
 
 	if health <= 0:
 		play_sound.rpc("dying_sound")
 		print("Angry cherry dead")
-		#queue_free()
-		
+
+
 @rpc("call_local")
 func play_sound(sound_string: String):
 	match sound_string:
