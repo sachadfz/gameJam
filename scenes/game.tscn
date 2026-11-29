@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dysmllovjga74"]
 
 [ext_resource type="Script" uid="uid://biltea4ekajji" path="res://scripts/game.gd" id="1_gee14"]
-[ext_resource type="Script" uid="uid://udf5tq2yjm71" path="res://scripts/game_manager.gd" id="1_u5sy4"]
 [ext_resource type="FontFile" uid="uid://bc4qb3qa16t0p" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="2_gee14"]
 [ext_resource type="Texture2D" uid="uid://2tvkr2ybcru6" path="res://assets/sprites/world_tileset.png" id="2_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://dey5e2b1sny3t" path="res://assets/sprites/fence(1).png" id="3_gee14"]
@@ -211,16 +210,12 @@ position = Vector2(483, 209)
 [node name="BottomLeftCorner" type="Marker2D" parent="Map/EnemySpawn" unique_id=2068080209]
 position = Vector2(-486, 214)
 
-[node name="GameManager" type="Node" parent="." unique_id=2081834118]
-unique_name_in_owner = true
-script = ExtResource("1_u5sy4")
-
-[node name="Tether" type="Line2D" parent="GameManager" unique_id=861943720]
+[node name="Tether" type="Line2D" parent="." unique_id=861943720]
 z_index = -1
 width = 2.0
 default_color = Color(0, 1, 0, 1)
 
-[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="GameManager/Tether" unique_id=1701385191]
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Tether" unique_id=1701385191]
 replication_config = SubResource("SceneReplicationConfig_u5sy4")
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=119683600]
