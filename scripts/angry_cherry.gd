@@ -89,6 +89,9 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 	if body is SadCherry:
 		body.take_damage.rpc_id(body.get_multiplayer_authority(), ANGRY_DAMAGE)
+		
+	if body is Enemy:
+		body.angry_take_damage.rpc_id(body.get_multiplayer_authority(), ANGRY_DAMAGE)
 
 @rpc("any_peer")
 func take_damage(amount):

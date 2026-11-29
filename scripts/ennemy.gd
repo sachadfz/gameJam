@@ -6,18 +6,30 @@ extends Node2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 #const enemy = preload("res://scenes/ennemy.tscn") 
 @onready var game: Game = $".."
+@onready var angry_health_bar: TextureProgressBar = $AngryHealthBar
+@onready var sad_health_bar: TextureProgressBar = $SadHealthBar
+var bar_red = preload("res://assets/sprites/barHorizontal_red.png")
+var bar_yellow = preload("res://assets/sprites/barHorizontal_yellow.png")
 
 var angry: AngryCherry
 
 const SPEED = 100
 var direction = 1
-var health_sad = 50
+var health_sad = 40
 var health_angry = 50
 var id = 0
 
 func _ready():
 	animated_sprite_2d.play()
 	angry = game.Angry
+	sad_health_bar.texture_progress = bar_yellow
+	sad_health_bar.max_value = health_sad
+	sad_health_bar.value = health_sad
+	sad_health_bar.scale = Vector2(0.1, 0.1)
+	angry_health_bar.texture_progress = bar_red
+	angry_health_bar.max_value = health_angry
+	angry_health_bar.value = health_angry
+	angry_health_bar.scale = Vector2(0.1, 0.1)
 
 #@rpc("any_peer")
 func _process(delta: float) -> void:
@@ -30,3 +42,29 @@ func _process(delta: float) -> void:
 		animated_sprite_2d.flip_h = false
 	elif dir.x < 0:
 		animated_sprite_2d.flip_h = true
+		
+@rpc("any_peer")
+func sad_take_damage(value):
+	health_sad -= value
+	sad_health_bar.value = health_sad
+	print("Took damage from sad")
+	if health_sad <= 0 and health_angry <= 0:
+		play_sound.rpc("dying_sound_sad")
+		queue_free()
+	
+@rpc("any_peer")
+func angry_take_damage(value):
+	health_angry -= value
+	angry_health_bar.value = health_angry
+	print("Took damage from angry")
+	if health_sad <= 0 and health_angry <= 0:
+		play_sound.rpc("dying_sound_angry")
+		queue_free()
+	
+@rpc("call_local")
+func play_sound(sound_string: String):
+	match sound_string:
+		"dying_sound_sad":
+			$death1.play()
+		"dying_sound_angry":
+			$death2.play()

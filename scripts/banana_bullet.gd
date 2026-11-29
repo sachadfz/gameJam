@@ -12,6 +12,9 @@ func _on_body_entered(body: Node2D) -> void:
 	# TODO add the enemy condition
 	if body is AngryCherry:
 		body.take_damage.rpc_id(body.get_multiplayer_authority(), BANANA_BULLET_DAMAGE)
+		
+	if body is Enemy:
+		body.sad_take_damage.rpc_id(body.get_multiplayer_authority(), BANANA_BULLET_DAMAGE)
 
 	remove_bullet.rpc()
 

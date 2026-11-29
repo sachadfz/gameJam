@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://qxupwokfhhs8" path="res://scripts/ennemy.gd" id="1_rsyu2"]
 [ext_resource type="Texture2D" uid="uid://b2uih72xakir4" path="res://assets/sprites/zombie_cherry.png" id="2_n4lfa"]
 [ext_resource type="PackedScene" uid="uid://do22irqlnclxs" path="res://scenes/killzone.tscn" id="2_rsyu2"]
+[ext_resource type="AudioStream" uid="uid://x0n23vlqm7mp" path="res://assets/sounds/death1.wav" id="4_batjq"]
+[ext_resource type="AudioStream" uid="uid://c4o58kpty5xxk" path="res://assets/sounds/dead2.wav" id="5_hkdl5"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_batjq"]
 atlas = ExtResource("2_n4lfa")
@@ -40,8 +42,7 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nip4u"]
-size = Vector2(21, 19)
+[sub_resource type="CircleShape2D" id="CircleShape2D_rsyu2"]
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_rsyu2"]
 properties/0/path = NodePath("Killzone/CollisionShape2D:one_way_collision")
@@ -56,6 +57,33 @@ properties/2/replication_mode = 1
 properties/3/path = NodePath("AnimatedSprite2D:position")
 properties/3/spawn = true
 properties/3/replication_mode = 1
+properties/4/path = NodePath("SadHealthBar:value")
+properties/4/spawn = true
+properties/4/replication_mode = 1
+properties/5/path = NodePath("AngryHealthBar:value")
+properties/5/spawn = true
+properties/5/replication_mode = 1
+properties/6/path = NodePath("SadHealthBar:texture_progress_offset")
+properties/6/spawn = true
+properties/6/replication_mode = 1
+properties/7/path = NodePath("AngryHealthBar:texture_progress_offset")
+properties/7/spawn = true
+properties/7/replication_mode = 1
+properties/8/path = NodePath("SadHealthBar:max_value")
+properties/8/spawn = true
+properties/8/replication_mode = 1
+properties/9/path = NodePath("AngryHealthBar:max_value")
+properties/9/spawn = true
+properties/9/replication_mode = 1
+properties/10/path = NodePath("CollisionShape2D:one_way_collision")
+properties/10/spawn = true
+properties/10/replication_mode = 1
+properties/11/path = NodePath("Killzone:monitoring")
+properties/11/spawn = true
+properties/11/replication_mode = 1
+properties/12/path = NodePath("CollisionShape2D:position")
+properties/12/spawn = true
+properties/12/replication_mode = 1
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1s46e"]
 
@@ -72,7 +100,7 @@ autoplay = "default"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=592124448]
 position = Vector2(0.5, 3.5)
-shape = SubResource("RectangleShape2D_nip4u")
+shape = SubResource("CircleShape2D_rsyu2")
 
 [node name="RayCastRight" type="RayCast2D" parent="." unique_id=2143729002]
 position = Vector2(0, 5)
@@ -86,5 +114,24 @@ target_position = Vector2(-11, 0)
 replication_config = SubResource("SceneReplicationConfig_rsyu2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1065153611]
-position = Vector2(0, 3)
+position = Vector2(1, 4)
 shape = SubResource("CircleShape2D_1s46e")
+
+[node name="SadHealthBar" type="TextureProgressBar" parent="." unique_id=1561930070]
+offset_left = -19.0
+offset_top = -13.0
+offset_right = -1.0
+offset_bottom = -9.0
+fill_mode = 1
+
+[node name="AngryHealthBar" type="TextureProgressBar" parent="." unique_id=2098521270]
+offset_left = 1.0
+offset_top = -13.0
+offset_right = 20.0
+offset_bottom = -9.0
+
+[node name="death1" type="AudioStreamPlayer2D" parent="." unique_id=1525538102]
+stream = ExtResource("4_batjq")
+
+[node name="death2" type="AudioStreamPlayer2D" parent="." unique_id=1879842508]
+stream = ExtResource("5_hkdl5")
