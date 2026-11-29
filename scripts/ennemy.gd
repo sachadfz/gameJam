@@ -20,6 +20,7 @@ var health_angry = 50
 var id = 0
 
 func _ready():
+	play_sound.rpc("spawn_sound")
 	animated_sprite_2d.play()
 	angry = game.Angry
 	sad_health_bar.texture_progress = bar_yellow
@@ -49,22 +50,24 @@ func sad_take_damage(value):
 	sad_health_bar.value = health_sad
 	print("Took damage from sad")
 	if health_sad <= 0 and health_angry <= 0:
-		play_sound.rpc("dying_sound_sad")
+		game.enemy_dies.rpc("sad")
 		queue_free()
 	
-#@rpc("any_peer")
 func angry_take_damage(value):
 	health_angry -= value
 	angry_health_bar.value = health_angry
 	print("Took damage from angry")
 	if health_sad <= 0 and health_angry <= 0:
-		play_sound.rpc("dying_sound_angry")
+		game.enemy_dies.rpc("angry")
 		queue_free()
-	
+
+var spawn_sound = 0
 @rpc("call_local")
 func play_sound(sound_string: String):
 	match sound_string:
-		"dying_sound_sad":
-			$death1.play()
-		"dying_sound_angry":
-			$death2.play()
+		"spawn_sound":
+			if spawn_sound % 1 == 0:
+				$spawn1.play()
+			else:
+				$spawn2.play()
+			spawn_sound += 1

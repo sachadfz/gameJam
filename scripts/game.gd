@@ -80,24 +80,25 @@ func _on_join_pressed() -> void:
 func _add_enemy(id):
 	var enemy = ENEMY.instantiate()
 	enemy.name = "enemy" + str(id)
-	enemy.global_position = get_random_enemy_spawnpoint()
-	#enemies.append(enemy)
-	#add_child(enemy)
+	enemy.global_position = $Map/EnemySpawn.get_child(id % 4).global_position
 	return enemy
+
+@rpc("call_local")
+func enemy_dies(who_killed: String):
+	match who_killed:
+		"sad":
+			$Sounds/death1.play()
+		"angry":
+			$Sounds/death2.play()
 
 func _on_ip_adress_text_changed(new_text: String) -> void:
 	IPAdress = new_text
-
-func get_random_enemy_spawnpoint():
-	return $Map/EnemySpawn.get_children().pick_random().global_position
 
 @rpc("any_peer")
 func increment_score(value: int):
 	score += value
 	print(score)
 	score_label.text = "You have " + str(score) + " score"
-
-
 
 ## tether handling ##
 @onready var tether: Line2D = $Tether

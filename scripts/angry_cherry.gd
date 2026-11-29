@@ -1,7 +1,7 @@
 class_name AngryCherry
 extends CharacterBody2D
 
-const SPEED = 100.0
+const SPEED = 75.0
 const JUMP_VELOCITY = -300.0
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -17,7 +17,7 @@ var can_slash = true
 
 var which_play = 0
 
-const ANGRY_DAMAGE = 15
+const ANGRY_DAMAGE = 10
 
 func _ready() -> void:
 	texture_progress_bar.max_value = health

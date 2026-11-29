@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://2tvkr2ybcru6" path="res://assets/sprites/world_tileset.png" id="2_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://dey5e2b1sny3t" path="res://assets/sprites/fence(1).png" id="3_gee14"]
 [ext_resource type="Texture2D" uid="uid://hqu5cyqovr5h" path="res://assets/sprites/title.png" id="4_iywne"]
+[ext_resource type="AudioStream" uid="uid://x0n23vlqm7mp" path="res://assets/sounds/death1.wav" id="6_u5sy4"]
+[ext_resource type="AudioStream" uid="uid://c4o58kpty5xxk" path="res://assets/sounds/dead2.wav" id="7_gee14"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_yqjtg")
@@ -303,6 +305,14 @@ theme_override_fonts/font = ExtResource("2_gee14")
 theme_override_font_sizes/font_size = 8
 text = "Waiting for another player to join"
 horizontal_alignment = 1
+
+[node name="Sounds" type="Node2D" parent="." unique_id=286136483]
+
+[node name="death1" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1639416246]
+stream = ExtResource("6_u5sy4")
+
+[node name="death2" type="AudioStreamPlayer2D" parent="Sounds" unique_id=497861114]
+stream = ExtResource("7_gee14")
 
 [connection signal="pressed" from="UI/Multiplayer/VBoxContainer/Host" to="." method="_on_host_pressed"]
 [connection signal="text_changed" from="UI/Multiplayer/VBoxContainer/IPAdress" to="." method="_on_ip_adress_text_changed"]
