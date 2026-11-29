@@ -1,8 +1,9 @@
 class_name Game
 extends Node2D
 
-@onready var multiplmayer_ui = $UI/Multiplayer
+@onready var multiplayer_ui = $UI/Multiplayer
 @onready var score_label: Label = $UI/Score
+@onready var waiting_join_label: Label = $UI/WaitingJoin
 
 var score = 0
 
@@ -42,10 +43,12 @@ func _on_host_pressed() -> void:
 		func(id: int):
 			print("Peer " + str(id) + " has joined the game")
 			$MultiplayerSpawner.spawn(id)
+			waiting_join_label.hide()
 	)
 	$MultiplayerSpawner.spawn(multiplayer.get_unique_id()) # to connect the host
-	multiplmayer_ui.hide()
-	_add_enemy()
+	multiplayer_ui.hide()
+	waiting_join_label.show()
+	#_add_enemy()
 	#$EnemySpawner.spawn()
 
 # pas sur de la return value
@@ -68,17 +71,16 @@ func _on_join_pressed() -> void:
 		return
 
 	multiplayer.multiplayer_peer = peer
-	multiplmayer_ui.hide()
+	multiplayer_ui.hide()
 
+var enemy_id = 0
 func _add_enemy():
 	var enemy: Enemy = ENEMY.instantiate()
-	enemy.id = 1
-	enemy.name = "test"
-	print("pass")
+	enemy.name = "enemy" + str(enemy_id)
 	enemy.global_position = get_random_enemy_spawnpoint()
 	#enemies.append(enemy)
 	add_child(enemy)
-	#return enemy
+	enemy_id += 1
 
 func _on_ip_adress_text_changed(new_text: String) -> void:
 	IPAdress = new_text

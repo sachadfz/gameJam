@@ -32,6 +32,8 @@ func _physics_process(delta: float) -> void:
 	# without this and the set_multiplayer_authority(name.to_int()) every user could control the player
 	if not is_multiplayer_authority(): return
 
+	if not multiplayer.get_peers().size() == 1: return
+
 	$Sword.look_at(get_global_mouse_position())
 	if get_global_mouse_position().x < global_position.x:
 		$Sword/SwordSprite.flip_v = true
