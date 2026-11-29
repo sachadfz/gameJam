@@ -184,21 +184,37 @@ layer_0/tile_data = PackedInt32Array(-589836, 131074, 2, -524300, 131074, 2, -45
 layer_1/name = "Mid"
 layer_1/tile_data = PackedInt32Array(-589839, 2, 0, -589838, 2, 0, -589837, 2, 0, -589836, 2, 0, -589835, 2, 0, -589834, 2, 0, -589833, 2, 0, -589832, 2, 0, -589831, 2, 0, -589830, 2, 0, -589829, 2, 0, -589828, 2, 0, -589827, 2, 0, -589826, 2, 0, -589825, 2, 0, -655360, 2, 0, -655359, 2, 0, -655358, 2, 0, -655357, 2, 0, -655356, 2, 0, -655355, 2, 0, -655354, 2, 0, -655353, 2, 0, -655352, 2, 0, -655351, 2, 0, -655350, 2, 0, -655349, 2, 0, -655348, 2, 0, -655347, 2, 0, -655346, 2, 0, -589840, 65538, 0, -655345, 131074, 0, -589809, 2, 1, -524273, 2, 1, -458737, 2, 1, -393201, 2, 1, -327665, 2, 1, -262129, 2, 1, -196593, 2, 1, -131057, 2, 1, -65521, 2, 1, 15, 2, 1, 65551, 2, 1, 131087, 2, 1, 196623, 2, 1, 262159, 2, 1, 327695, 2, 1, 393231, 2, 1, 458767, 2, 2, 524273, 65538, 2, 524274, 65538, 2, 524275, 65538, 2, 524276, 65538, 2, 524277, 65538, 2, 524278, 65538, 2, 524279, 65538, 2, 524280, 65538, 2, 524281, 65538, 2, 524282, 65538, 2, 524283, 65538, 2, 524284, 65538, 2, 524285, 65538, 2, 524286, 65538, 2, 524287, 65538, 2, 458752, 65538, 2, 458753, 65538, 2, 458754, 65538, 2, 458755, 65538, 2, 458756, 65538, 2, 458757, 65538, 2, 458758, 65538, 2, 458759, 65538, 2, 458760, 65538, 2, 458761, 65538, 2, 458762, 65538, 2, 458763, 65538, 2, 458764, 65538, 2, 458765, 65538, 2, 458766, 65538, 2, 524272, 131074, 1, -524304, 65538, 1, -458768, 65538, 1, -393232, 65538, 1, -327696, 65538, 1, -262160, 65538, 1, -196624, 65538, 1, -131088, 65538, 1, -65552, 65538, 1, -16, 65538, 1, 65520, 65538, 1, 131056, 65538, 1, 196592, 65538, 1, 262128, 65538, 1, 327664, 65538, 1, 393200, 65538, 1, 458736, 65538, 1, -131081, 65538, 3, 262135, 65538, 3, 393218, 65538, 3, 196616, 65538, 3, -262136, 65538, 3, -524288, 65538, 3, -196608, 65538, 3, -458765, 65538, 3, 393203, 65538, 3)
 
-[node name="SadSpawn" type="Marker2D" parent="Map" unique_id=1690785941]
-position = Vector2(-73, -10)
+[node name="CherrySpawn" type="Node2D" parent="Map" unique_id=526113159]
 
-[node name="AngrySpawn" type="Marker2D" parent="Map" unique_id=87459345]
-position = Vector2(57, -10)
+[node name="SadSpawn" type="Marker2D" parent="Map/CherrySpawn" unique_id=1690785941]
+position = Vector2(-30, 0)
+
+[node name="AngrySpawn" type="Marker2D" parent="Map/CherrySpawn" unique_id=87459345]
+position = Vector2(30, 0)
+
+[node name="EnemySpawn" type="Node2D" parent="Map" unique_id=372283932]
+
+[node name="TopRightCorner" type="Marker2D" parent="Map/EnemySpawn" unique_id=290771525]
+position = Vector2(475, -269)
+
+[node name="TopLeftCorner" type="Marker2D" parent="Map/EnemySpawn" unique_id=499382858]
+position = Vector2(-489, -278)
+
+[node name="BottomRightCorner" type="Marker2D" parent="Map/EnemySpawn" unique_id=1273401237]
+position = Vector2(483, 209)
+
+[node name="BottomLeftCorner" type="Marker2D" parent="Map/EnemySpawn" unique_id=2068080209]
+position = Vector2(-486, 214)
 
 [node name="GameManager" type="Node" parent="." unique_id=2081834118]
 unique_name_in_owner = true
 script = ExtResource("1_u5sy4")
 
 [node name="ScoreLabel" type="Label" parent="GameManager" unique_id=229444648]
-offset_left = -26.0
-offset_top = -45.0
-offset_right = 90.0
-offset_bottom = -27.0
+offset_left = -57.0
+offset_top = -377.0
+offset_right = 59.0
+offset_bottom = -359.0
 theme_override_colors/font_color = Color(0.039215688, 0.05490196, 0, 1)
 theme_override_fonts/font = ExtResource("2_gee14")
 theme_override_font_sizes/font_size = 8
@@ -219,6 +235,7 @@ spawn_path = NodePath("..")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=5652909]
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1352340590]
+visible = false
 
 [node name="Multiplayer" type="Control" parent="UI" unique_id=2086807198]
 layout_mode = 3

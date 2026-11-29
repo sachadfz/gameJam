@@ -44,10 +44,12 @@ func _add_player(id: int):
 	if id == 1:
 		Angry = ANGRY.instantiate()
 		Angry.name = str(id)
+		Angry.global_position = $Map/CherrySpawn/AngrySpawn.global_position
 		return Angry
 	else:
 		Sad = SAD.instantiate()
 		Sad.name = str(id)
+		Sad.global_position = $Map/CherrySpawn/SadSpawn.global_position
 		return Sad
 
 func _on_join_pressed() -> void:
@@ -61,3 +63,6 @@ func _on_join_pressed() -> void:
 
 func _on_ip_adress_text_changed(new_text: String) -> void:
 	IPAdress = new_text
+
+func get_random_enemy_spawnpoint():
+	return $Map/EnemySpawn.get_children().pick_random().global_position
