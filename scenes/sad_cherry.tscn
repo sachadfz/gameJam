@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://b1atf0pccwigr" path="res://scripts/sad_cherry.gd" id="1_1qvnd"]
 [ext_resource type="Texture2D" uid="uid://63ksthqlp02u" path="res://assets/sprites/scared_cherry.png" id="2_3lbvr"]
 [ext_resource type="Texture2D" uid="uid://b1riwpgkge4w2" path="res://assets/sprites/banana_gun.png" id="3_3lbvr"]
+[ext_resource type="AudioStream" uid="uid://cfptnx36slq5b" path="res://assets/sounds/balle1.wav" id="4_l0ycv"]
+[ext_resource type="AudioStream" uid="uid://dj0sjb0v64qe3" path="res://assets/sounds/balle2.wav" id="5_rc6mu"]
+[ext_resource type="AudioStream" uid="uid://cmxlwiu7xfnnf" path="res://assets/sounds/balle3.wav" id="6_pvym0"]
+[ext_resource type="AudioStream" uid="uid://tqu4l7vfrhoi" path="res://assets/sounds/angry.v2.wav" id="7_rc6mu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3lbvr"]
 atlas = ExtResource("2_3lbvr")
@@ -220,5 +224,17 @@ frame_progress = 0.934928
 
 [node name="Muzzel" type="Marker2D" parent="GunContainer/GunSprite" unique_id=670297994]
 position = Vector2(8.04878, 1.6097565)
+
+[node name="ShootSound_one" type="AudioStreamPlayer2D" parent="." unique_id=1627933562]
+stream = ExtResource("4_l0ycv")
+
+[node name="ShootSound_two" type="AudioStreamPlayer2D" parent="." unique_id=841591431]
+stream = ExtResource("5_rc6mu")
+
+[node name="ShootSound_three" type="AudioStreamPlayer2D" parent="." unique_id=1025573525]
+stream = ExtResource("6_pvym0")
+
+[node name="DyingSound" type="AudioStreamPlayer2D" parent="." unique_id=1580678829]
+stream = ExtResource("7_rc6mu")
 
 [connection signal="animation_finished" from="GunContainer/GunSprite" to="." method="_on_gun_sprite_animation_finished"]

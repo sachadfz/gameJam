@@ -9,6 +9,8 @@ var health = 150
 
 var can_slash = true
 
+var which_play = 0
+
 const ANGRY_DAMAGE = 15
 
 func _enter_tree() -> void:
@@ -29,6 +31,15 @@ func _physics_process(delta: float) -> void:
 		$Sword/SwordSprite.play()
 		$Sword/SwordSprite/Area2D/CollisionShape2D/AnimationPlayer.play("hitbox")
 		can_slash = false
+		if which_play == 0:
+			play_sound.rpc($SwordSound_one)
+		elif which_play == 1:
+			play_sound.rpc($SwordSound_two)
+		elif which_play == 2:
+			play_sound.rpc($SwordSound_three)
+		which_play += 1
+		if which_play > 2:
+			which_play = 0
 
 	var direction_h := Input.get_axis("move_left", "move_right")
 	var direction_v := Input.get_axis("move_up", "move_down")
@@ -74,5 +85,10 @@ func take_damage(amount):
 	print("Angry took damage")
 
 	if health <= 0:
+		play_sound.rpc($DyingSound)
 		print("Angry cherry dead")
 		#queue_free()
+		
+@rpc("call_local")
+func play_sound(sound: AudioStreamPlayer2D):
+	sound.play()

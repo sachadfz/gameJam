@@ -8,6 +8,9 @@ const BANANA_BULLET = preload("res://scenes/banana_bullet.tscn")
 
 var health = 150
 
+var which_play = 0
+var can_shoot = true
+
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
 
@@ -22,12 +25,20 @@ func _physics_process(delta: float) -> void:
 	else:
 		$GunContainer/GunSprite.flip_v = false
 	
-	if Input.is_action_just_pressed("attack"):
-		$GunContainer/GunSprite.play()
-		
-	if $GunContainer/GunSprite.frame == 5:
+	if Input.is_action_just_pressed("attack") and can_shoot:
 		banana_shoot.rpc(multiplayer.get_unique_id())
-	
+		$GunContainer/GunSprite.play()
+		if which_play == 0:
+			play_sound.rpc($ShootSound_one)
+		elif which_play == 1:
+			play_sound.rpc($ShootSound_two)
+		elif which_play == 2:
+			play_sound.rpc($ShootSound_three)
+		which_play += 1
+		if which_play > 2:
+			which_play = 0
+		can_shoot = false
+		
 	# if not moving, direction = 1, moving left = -1, moving right = 1
 	var direction_h := Input.get_axis("move_left", "move_right")
 	var direction_v := Input.get_axis("move_up", "move_down")
@@ -69,8 +80,14 @@ func take_damage(amount):
 	print("Sad took damage")
 
 	if health <= 0:
+		play_sound.rpc($DyingSound)
 		print("Sad cherry dead")
 		#queue_free()
 
 func _on_gun_sprite_animation_finished() -> void:
 	$GunContainer/GunSprite.stop()
+	can_shoot = true
+	
+@rpc("call_local")
+func play_sound(sound: AudioStreamPlayer2D):
+	sound.play()
