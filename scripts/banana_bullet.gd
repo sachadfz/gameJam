@@ -1,7 +1,7 @@
 extends Area2D
 
 const SPEED = 300
-const BANANA_BULLET_DAMAGE = 5
+const BANANA_BULLET_DAMAGE = 10
 
 func _physics_process(delta: float) -> void:
 	position += transform.x * SPEED * delta
